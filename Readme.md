@@ -4,72 +4,95 @@
 
 <div align="center">
   <h1>Hi 👋, I'm Jino Sabu</h1>
-  <p><em>A passionate developer from the digital realm, crafting innovative solutions and exploring the endless possibilities of code.</em></p>
+  <p><em>Front‑end developer focused on building clean, accessible, and delightful web experiences with HTML, CSS, and JavaScript.</em></p>
+
+  <p>
+    <a href="https://instagram.com/jinosabu1999"><img src="https://img.shields.io/badge/Instagram-E4405F?style=for-the-badge&logo=instagram&logoColor=white" alt="Instagram" /></a>
+    <a href="https://x.com/jinosabu1999"><img src="https://img.shields.io/badge/X-000000?style=for-the-badge&logo=x&logoColor=white" alt="X" /></a>
+    <a href="https://youtube.com/@JinoSabu1999"><img src="https://img.shields.io/badge/YouTube-FF0000?style=for-the-badge&logo=youtube&logoColor=white" alt="YouTube" /></a>
+  </p>
 </div>
 
-<!-- SOCIAL ICONS -->
-<p align="center">
-  <a href="https://instagram.com/jinosabu1999"><img src="https://img.shields.io/badge/Instagram-E4405F?style=for-the-badge&logo=instagram&logoColor=white" /></a>
-  <a href="https://x.com/jinosabu1999"><img src="https://img.shields.io/badge/X-000000?style=for-the-badge&logo=x&logoColor=white" /></a>
-  <a href="https://youtube.com/@JinoSabu1999"><img src="https://img.shields.io/badge/YouTube-FF0000?style=for-the-badge&logo=youtube&logoColor=white" /></a>
-</p>
+---
+
+## About Me
+
+I'm Jino — a front‑end developer who loves turning ideas into polished, responsive websites and interactive UI components. I focus on performance, accessibility, and craft.
+
+- 🔭 I build responsive, accessible web apps & landing pages.
+- 🌱 Currently exploring modern JavaScript frameworks, PWAs, and design systems.
+- 💬 I enjoy collaborating on open-source projects and sharing what I learn.
 
 ---
 
-## 🚀 About Me
-- 💡 Passionate about coding and creating innovative solutions.
-- 💻 Specializing in web development with expertise in **HTML, CSS, and JavaScript**.
-- 🌱 Always eager to learn and grow, constantly exploring new technologies.
-- ✨ Committed to developing clean, efficient, and beautiful code.
-- 🤝 Enthusiastic about collaborating with other developers on exciting projects.
-- 📫 Let's connect and build something amazing together!
+## Highlights
+
+- Languages & Tools: HTML5, CSS3, JavaScript (ES6+), Git, GitHub, VS Code
+- Creative: Premiere Pro, Canva
+- Interests: UX, performance optimization, accessibility (a11y)
 
 ---
 
-## 💻 My Tech Arsenal
-<p align="center">
-  <a href="https://skillicons.dev">
-    <img src="https://skillicons.dev/icons?i=html,css,js,vscode,notion,premierepro,canva,github,git" />
-  </a>
-</p>
+## Featured Projects
+
+> A curated list of projects — add repo links or live demo URLs to each item.
+
+- Portfolio Website — A responsive portfolio built with HTML, CSS, and vanilla JS. (link)
+- UI Component Library — Reusable components focusing on accessibility and responsiveness. (link)
+- Interactive Landing Page — Animation-driven landing page with performance optimizations. (link)
+
+If you want, I can automatically populate this section with your top repositories and live demos.
 
 ---
 
-## 📊 My GitHub Stats
+## GitHub Stats
+
 <p align="center">
   <img src="https://github-readme-stats.vercel.app/api?username=jinosabu1999&theme=chartreuse-dark&hide_border=true&include_all_commits=true&count_private=true&show_icons=true" alt="GitHub Stats" />
   <img src="https://github-readme-stats.vercel.app/api/top-langs/?username=jinosabu1999&theme=chartreuse-dark&hide_border=true&include_all_commits=true&count_private=true&layout=compact" alt="Top Languages" />
 </p>
+
 <p align="center">
   <img src="https://github-readme-streak-stats.herokuapp.com/?user=jinosabu1999&theme=chartreuse-dark&hide_border=true" alt="GitHub Streak" />
 </p>
 
 ---
 
-## 🏆 GitHub Trophies
+## Connect
+
+- Instagram: https://instagram.com/jinosabu1999
+- X (Twitter): https://x.com/jinosabu1999
+- YouTube: https://youtube.com/@JinoSabu1999
+
+Prefer email or want a contact form? Tell me how you'd like visitors to reach you and I'll add it.
+
+---
+
+## Support My Work
+
 <p align="center">
-  <img src="https://github-profile-trophy.vercel.app/?username=jinosabu1999&theme=radical&no-frame=true&no-bg=true&margin-w=4" alt="GitHub Trophies" />
+  <a href="https://buymeacoffee.com/jinosabu1999"><img src="https://img.shields.io/badge/Buy%20Me%20a%20Coffee-ffdd00?style=for-the-badge&logo=buy-me-a-coffee&logoColor=black" alt="Buy Me a Coffee" /></a>
+  <a href="https://paypal.me/jinosabu1999"><img src="https://img.shields.io/badge/PayPal-00457C?style=for-the-badge&logo=paypal&logoColor=white" alt="PayPal" /></a>
+  <a href="https://patreon.com/jinosabu1999"><img src="https://img.shields.io/badge/Patreon-F96854?style=for-the-badge&logo=patreon&logoColor=white" alt="Patreon" /></a>
+  <a href="https://ko-fi.com/jinosabu1999"><img src="https://img.shields.io/badge/Ko--fi-F16061?style=for-the-badge&logo=ko-fi&logoColor=white" alt="Ko-fi" /></a>
 </p>
 
 ---
 
-## 🔝 Top Contributed Repo
-<p align="center">
-  <img src="https://github-contributor-stats.vercel.app/api?username=jinosabu1999&limit=5&theme=gruvbox&combine_all_yearly_contributions=true" alt="Top Contributed Repo" />
-</p>
+## Contributing
+
+Contributions are welcome — whether it's a bug fix, docs improvement, or a new project idea.
+
+1. Fork the repo
+2. Create a feature branch: git checkout -b feature/your-feature
+3. Commit your changes: git commit -m "Add some feature"
+4. Push and open a pull request
 
 ---
 
-## ✍️ Random Dev Quote
-<p align="center">
-  <img src="https://quotes-github-readme.vercel.app/api?type=horizontal&theme=radical" alt="Random Dev Quote" />
-</p>
+## License
+
+This repository is available for use. If you'd like a specific license (MIT, Apache-2.0, etc.), tell me which and I'll add it.
 
 
-## 💰 Support My Work
-<p align="center">
-  <a href="https://buymeacoffee.com/jinosabu1999"><img src="https://img.shields.io/badge/Buy%20Me%20a%20Coffee-ffdd00?style=for-the-badge&logo=buy-me-a-coffee&logoColor=black" /></a>
-  <a href="https://paypal.me/jinosabu1999"><img src="https://img.shields.io/badge/PayPal-00457C?style=for-the-badge&logo=paypal&logoColor=white" /></a>
-  <a href="https://patreon.com/jinosabu1999"><img src="https://img.shields.io/badge/Patreon-F96854?style=for-the-badge&logo=patreon&logoColor=white" /></a>
-  <a href="https://ko-fi.com/jinosabu1999"><img src="https://img.shields.io/badge/Ko--fi-F16061?style=for-the-badge&logo=ko-fi&logoColor=white" /></a>
-</p>
+Thanks for visiting — feel free to explore my repositories and reach out if you'd like to collaborate!
