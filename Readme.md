@@ -4,7 +4,7 @@
 
 <div align="center">
   <h1>Hi 👋, I'm Jino Sabu</h1>
-  <p><em>Front‑end developer focused on building clean, accessible, and delightful web experiences with HTML, CSS, and JavaScript.</em></p>
+  <p><em>Frontend developer focused on building clean, accessible, and delightful web experiences with HTML, CSS, and JavaScript.</em></p>
 
   <p>
     <a href="https://instagram.com/jinosabu1999"><img src="https://img.shields.io/badge/Instagram-E4405F?style=for-the-badge&logo=instagram&logoColor=white" alt="Instagram" /></a>
