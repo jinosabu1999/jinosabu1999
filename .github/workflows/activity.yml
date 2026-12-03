@@ -4,6 +4,10 @@ on:
   schedule:
     - cron: "0 * * * *" # every hour
   workflow_dispatch:
+  push:
+    branches: [main]
+    paths-ignore:
+      - "Readme.md"
 
 permissions:
   contents: write
