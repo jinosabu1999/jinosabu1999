@@ -131,14 +131,14 @@ I'm **Jino Sabu** — a **mechanical engineer turned frontend developer** from *
 ## 🌆 3D Contribution Skyline
 
 <p align="center">
-  <i>A year of contributions rendered in 3D — regenerated automatically every day.</i>
+  <i>A year of contributions in auto-rotating 3D — pure SVG, no JavaScript, regenerated daily.</i>
 </p>
 
 <div align="center">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="./profile-3d-contrib/profile-green-animate.svg" />
-    <source media="(prefers-color-scheme: light)" srcset="./profile-3d-contrib/profile-season-animate.svg" />
-    <img src="./profile-3d-contrib/profile-green-animate.svg" alt="Animated 3D contribution skyline" width="92%" />
+    <source media="(prefers-color-scheme: dark)" srcset="./assets/skyline-dark.svg" />
+    <source media="(prefers-color-scheme: light)" srcset="./assets/skyline-light.svg" />
+    <img src="./assets/skyline-dark.svg" alt="Animated 3D contribution skyline" width="92%" />
   </picture>
 </div>
 
