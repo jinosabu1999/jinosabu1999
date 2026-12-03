@@ -1,0 +1,5 @@
+# Sites that block CI/bot traffic but work fine in a browser.
+^https?://(www\.)?instagram\.com
+^https?://(www\.)?buymeacoffee\.com
+^https?://(www\.)?ko-fi\.com
+^https?://(www\.)?patreon\.com
