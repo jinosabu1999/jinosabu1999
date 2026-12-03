@@ -8,14 +8,15 @@ on:
     branches: [main]
     paths-ignore:
       - "assets/**"
+      - "profile-3d-contrib/**"
       - "**.md"
 
 permissions:
   contents: write
 
 concurrency:
-  group: update-profile-cards
-  cancel-in-progress: true
+  group: profile-updates
+  cancel-in-progress: false
 
 jobs:
   update:
