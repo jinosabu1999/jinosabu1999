@@ -1,0 +1,4 @@
+.lycheecache
+lychee/
+__pycache__/
+*.pyc
