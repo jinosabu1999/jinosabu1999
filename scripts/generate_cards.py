@@ -96,6 +96,14 @@ def esc(value):
     return html.escape(str(value), quote=True)
 
 
+def shade(hex_color, factor):
+    h = hex_color.lstrip("#")
+    r, g, b = (int(h[i:i + 2], 16) for i in (0, 2, 4))
+    return "#%02x%02x%02x" % tuple(
+        max(0, min(255, int(c * factor))) for c in (r, g, b)
+    )
+
+
 def fmt(n):
     return f"{int(n):,}"
 
@@ -364,6 +372,75 @@ def render_toolbox(theme):
     return "\n".join(out)
 
 
+def render_skyline(days, theme):
+    """Auto-rotating isometric 3D contribution skyline (pure SMIL, no JS)."""
+    t = THEMES[theme]
+    levels = {(d["row"], d["col"]): d["level"] for d in days}
+    cols = max((d["col"] for d in days), default=51) + 1
+    rows = 7
+    w, h = 820, 380
+    scale, z_scale = 9.0, 7.0
+    cx, cy = (cols - 1) / 2, (rows - 1) / 2
+    frames = [-28, -14, 0, 14, 28, 14, 0, -14, -28]
+
+    def project(x, y, z, angle):
+        x, y = x - cx, y - cy
+        a = math.radians(angle)
+        xr = x * math.cos(a) - y * math.sin(a)
+        yr = x * math.sin(a) + y * math.cos(a)
+        return (w / 2 + (xr - yr) * 0.866 * scale,
+                h / 2 + (xr + yr) * 0.5 * scale - z + 12)
+
+    def points(seq):
+        return " ".join(f"{x:.1f},{y:.1f}" for x, y in seq)
+
+    out = [svg_open(w, h, f"{USERNAME} auto-rotating 3D contribution skyline", theme)]
+    out.append(text(24, 36, "3D Contribution Skyline", 17, t["title"], 700))
+    out.append(text(24, 55, "Auto-rotating · each block is a day", 11.5,
+                    t["muted"], family=MONO))
+
+    cells = sorted(((c, r) for c in range(cols) for r in range(rows)),
+                   key=lambda cr: (cr[0] + cr[1], cr[0]))
+    for col, row in cells:
+        lvl = levels.get((row, col), 0)
+        z = lvl * z_scale
+        top = t["cells"][min(lvl, 4)]
+        faces = []
+        if lvl > 0:
+            faces.append(("side_x", shade(top, 0.78)))
+            faces.append(("side_y", shade(top, 0.58)))
+        faces.append(("top", top))
+        for kind, color in faces:
+            per_frame = []
+            for angle in frames:
+                if kind == "top":
+                    seq = [project(col, row, z, angle),
+                           project(col + 1, row, z, angle),
+                           project(col + 1, row + 1, z, angle),
+                           project(col, row + 1, z, angle)]
+                elif kind == "side_x":
+                    seq = [project(col + 1, row, z, angle),
+                           project(col + 1, row + 1, z, angle),
+                           project(col + 1, row + 1, 0, angle),
+                           project(col + 1, row, 0, angle)]
+                else:
+                    seq = [project(col, row + 1, z, angle),
+                           project(col + 1, row + 1, z, angle),
+                           project(col + 1, row + 1, 0, angle),
+                           project(col, row + 1, 0, angle)]
+                per_frame.append(points(seq))
+            out.append(
+                f'  <polygon points="{per_frame[0]}" fill="{color}">'
+                f'<animate attributeName="points" dur="14s" repeatCount="indefinite" '
+                f'calcMode="linear" values="{";".join(per_frame)}"/></polygon>'
+            )
+    out.append(text(w - 24, h - 18,
+                    "Height = contribution level · auto-rotating 3D · refreshed daily",
+                    10, t["muted"], anchor="end"))
+    out.append("</svg>")
+    return "\n".join(out)
+
+
 def render_joke(theme):
     t = THEMES[theme]
     w, h = 820, 120
@@ -563,6 +640,7 @@ def main():
         (ASSETS / f"joke-{theme}.svg").write_text(render_joke(theme))
         if last_year:
             (ASSETS / f"snake-{theme}.svg").write_text(render_snake(last_year, theme))
+            (ASSETS / f"skyline-{theme}.svg").write_text(render_skyline(last_year, theme))
 
     print(json.dumps({k: v for k, v in data.items() if k != "languages"}, indent=2))
     print("languages:", data["languages"])
