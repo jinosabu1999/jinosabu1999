@@ -128,6 +128,34 @@ I'm **Jino Sabu** — a **mechanical engineer turned frontend developer** from *
 
 ---
 
+## 🌆 3D Contribution Skyline
+
+<p align="center">
+  <i>A year of contributions rendered in 3D — regenerated automatically every day.</i>
+</p>
+
+<div align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="./profile-3d-contrib/profile-green-animate.svg" />
+    <source media="(prefers-color-scheme: light)" srcset="./profile-3d-contrib/profile-season-animate.svg" />
+    <img src="./profile-3d-contrib/profile-green-animate.svg" alt="Animated 3D contribution skyline" width="92%" />
+  </picture>
+</div>
+
+---
+
+## ⚡ Recent Activity
+
+<!--START_SECTION:activity-->
+- 🚀 Pushed updates to [jinosabu1999/About-Me](https://github.com/jinosabu1999/About-Me) (`main`) · 1d ago
+- 🚀 Pushed updates to [jinosabu1999/Sonora](https://github.com/jinosabu1999/Sonora) (`main`) · 2d ago
+- 🚀 Pushed updates to [jinosabu1999/Lumiere](https://github.com/jinosabu1999/Lumiere) (`main`) · 4d ago
+- ⭐ Starred [jinosabu1999/Sonora](https://github.com/jinosabu1999/Sonora) · Nov 16, 2026
+- 🚀 Pushed updates to [jinosabu1999/Carroms-Pool](https://github.com/jinosabu1999/Carroms-Pool) (`main`) · Nov 13, 2026
+<!--END_SECTION:activity-->
+
+---
+
 ## 😄 Dev Joke of the Day
 
 <div align="center">
