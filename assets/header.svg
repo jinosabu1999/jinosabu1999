@@ -1,0 +1,97 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="300" viewBox="0 0 1200 300" fill="none" role="img" aria-labelledby="title desc">
+  <title id="title">Jino Sabu — Frontend Developer</title>
+  <desc id="desc">Animated banner for Jino Sabu, frontend developer and mechanical engineer from Trivandrum.</desc>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1200" y2="300" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#0d1117"/>
+      <stop offset="1" stop-color="#010409"/>
+    </linearGradient>
+    <linearGradient id="nameGradient" x1="0" y1="0" x2="700" y2="0" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#58a6ff">
+        <animate attributeName="stop-color" values="#58a6ff;#bc8cff;#f778ba;#58a6ff" dur="12s" repeatCount="indefinite"/>
+      </stop>
+      <stop offset="0.5" stop-color="#bc8cff">
+        <animate attributeName="stop-color" values="#bc8cff;#f778ba;#58a6ff;#bc8cff" dur="12s" repeatCount="indefinite"/>
+      </stop>
+      <stop offset="1" stop-color="#f778ba">
+        <animate attributeName="stop-color" values="#f778ba;#58a6ff;#bc8cff;#f778ba" dur="12s" repeatCount="indefinite"/>
+      </stop>
+    </linearGradient>
+    <linearGradient id="lineGradient" x1="0" y1="0" x2="240" y2="0" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#58a6ff"/>
+      <stop offset="0.5" stop-color="#bc8cff"/>
+      <stop offset="1" stop-color="#f778ba"/>
+    </linearGradient>
+    <pattern id="grid" width="44" height="44" patternUnits="userSpaceOnUse">
+      <path d="M44 0H0V44" stroke="#30363d" stroke-opacity="0.28" stroke-width="0.7" fill="none"/>
+    </pattern>
+    <filter id="blur48" x="-60%" y="-60%" width="220%" height="220%"><feGaussianBlur stdDeviation="48"/></filter>
+    <clipPath id="frame"><rect width="1200" height="300" rx="24"/></clipPath>
+  </defs>
+  <g clip-path="url(#frame)">
+    <rect width="1200" height="300" fill="url(#bg)"/>
+    <rect width="1200" height="300" fill="url(#grid)"/>
+    <ellipse cx="150" cy="30" rx="230" ry="120" fill="#58a6ff" opacity="0.16" filter="url(#blur48)">
+      <animateTransform attributeName="transform" type="translate" values="0 0;70 24;-30 12;0 0" dur="18s" repeatCount="indefinite"/>
+    </ellipse>
+    <ellipse cx="1060" cy="80" rx="210" ry="130" fill="#bc8cff" opacity="0.13" filter="url(#blur48)">
+      <animateTransform attributeName="transform" type="translate" values="0 0;-60 30;30 -16;0 0" dur="22s" repeatCount="indefinite"/>
+    </ellipse>
+    <ellipse cx="700" cy="300" rx="260" ry="110" fill="#39d353" opacity="0.08" filter="url(#blur48)">
+      <animateTransform attributeName="transform" type="translate" values="0 0;-50 -18;40 -8;0 0" dur="20s" repeatCount="indefinite"/>
+    </ellipse>
+
+    <g>
+      <animateTransform attributeName="transform" type="translate" values="0 10;0 0" dur="0.9s" fill="freeze" calcMode="spline" keySplines="0.2 0.7 0.2 1"/>
+      <rect x="52" y="44" width="164" height="28" rx="14" fill="#161b22" stroke="#30363d"/>
+      <circle cx="71" cy="58" r="4" fill="#39d353">
+        <animate attributeName="opacity" values="1;0.25;1" dur="2.2s" repeatCount="indefinite"/>
+      </circle>
+      <text x="84" y="62.5" font-family="'SFMono-Regular', Consolas, Menlo, monospace" font-size="12" letter-spacing="1" fill="#9198a1">HELLO, WORLD!</text>
+    </g>
+
+    <g>
+      <animateTransform attributeName="transform" type="translate" values="0 16;0 0" dur="1s" begin="0.08s" fill="freeze" calcMode="spline" keySplines="0.2 0.7 0.2 1"/>
+      <text x="48" y="152" font-family="'Segoe UI', Arial, sans-serif" font-size="68" font-weight="800" letter-spacing="3" fill="url(#nameGradient)">JINO SABU</text>
+    </g>
+
+    <g>
+      <animateTransform attributeName="transform" type="translate" values="0 14;0 0" dur="1s" begin="0.16s" fill="freeze" calcMode="spline" keySplines="0.2 0.7 0.2 1"/>
+      <text x="54" y="194" font-family="'Segoe UI', Arial, sans-serif" font-size="20.5" font-weight="500" fill="#9198a1">Frontend Developer<tspan fill="#3d444d">  ·  </tspan>Mechanical Engineer<tspan fill="#3d444d">  ·  </tspan>UI Craftsman</text>
+    </g>
+
+    <g font-family="'SFMono-Regular', Consolas, Menlo, monospace" font-size="14" font-weight="600">
+      <g>
+        <animateTransform attributeName="transform" type="translate" values="0 0;0 -8;0 0" dur="5s" repeatCount="indefinite"/>
+        <rect x="972" y="54" width="76" height="40" rx="12" fill="#161b22" stroke="#30363d"/>
+        <text x="1010" y="79" fill="#58a6ff" text-anchor="middle">&lt;/&gt;</text>
+      </g>
+      <g>
+        <animateTransform attributeName="transform" type="translate" values="0 0;0 8;0 0" dur="6s" repeatCount="indefinite"/>
+        <rect x="1072" y="54" width="76" height="40" rx="12" fill="#161b22" stroke="#30363d"/>
+        <text x="1110" y="79" fill="#bc8cff" text-anchor="middle">{ }</text>
+      </g>
+      <g>
+        <animateTransform attributeName="transform" type="translate" values="0 0;0 7;0 0" dur="5.5s" repeatCount="indefinite"/>
+        <rect x="972" y="116" width="76" height="40" rx="12" fill="#161b22" stroke="#30363d"/>
+        <text x="1010" y="141" fill="#f1e05a" text-anchor="middle">JS</text>
+      </g>
+      <g>
+        <animateTransform attributeName="transform" type="translate" values="0 0;0 -7;0 0" dur="6.5s" repeatCount="indefinite"/>
+        <rect x="1072" y="116" width="76" height="40" rx="12" fill="#161b22" stroke="#30363d"/>
+        <text x="1110" y="141" fill="#39d353" text-anchor="middle">CSS</text>
+      </g>
+      <g>
+        <animateTransform attributeName="transform" type="translate" values="0 0;0 -6;0 0" dur="7s" repeatCount="indefinite"/>
+        <rect x="1022" y="178" width="76" height="40" rx="12" fill="#161b22" stroke="#30363d"/>
+        <text x="1060" y="203" fill="#f778ba" text-anchor="middle">HTML</text>
+      </g>
+    </g>
+
+    <rect x="54" y="232" width="150" height="4" rx="2" fill="url(#lineGradient)">
+      <animate attributeName="width" values="150;240;150" dur="7s" repeatCount="indefinite"/>
+    </rect>
+    <text x="54" y="270" font-family="'SFMono-Regular', Consolas, Menlo, monospace" font-size="13.5" fill="#7d8590">Building clean, accessible &amp; delightful web experiences.</text>
+  </g>
+  <rect x="0.5" y="0.5" width="1199" height="299" rx="23.5" stroke="#30363d" stroke-opacity="0.7"/>
+</svg>

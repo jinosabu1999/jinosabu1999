@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="820" height="120" viewBox="0 0 820 120" fill="none" role="img" aria-labelledby="title">
+  <title id="title">Developer joke of the day</title>
+  <defs>
+    <linearGradient id="topbar" x1="0" y1="0" x2="820" y2="0" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#58a6ff"/>
+      <stop offset="0.5" stop-color="#bc8cff"/>
+      <stop offset="1" stop-color="#f778ba"/>
+    </linearGradient>
+    <clipPath id="cardClip"><rect x="0.5" y="0.5" width="819" height="119" rx="12"/></clipPath>
+  </defs>
+  <g clip-path="url(#cardClip)">
+    <rect x="0.5" y="0.5" width="819" height="119" rx="12" fill="#0d1117" stroke="#30363d"/>
+    <rect x="0.5" y="0.5" width="819" height="3" fill="url(#topbar)"/>
+  </g>
+  <text x="24" y="34" font-family="'Segoe UI', Ubuntu, 'Helvetica Neue', Arial, sans-serif" font-size="15" font-weight="700" fill="#e6edf3" text-anchor="start" >Dev Joke of the Day</text>
+  <text x="796" y="34" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="9.5" font-weight="400" fill="#7d8590" text-anchor="end" >new joke daily</text>
+  <line x1="24" y1="48" x2="796" y2="48" stroke="#30363d" stroke-width="1"/>
+  <text x="24" y="76" font-family="'Segoe UI', Ubuntu, 'Helvetica Neue', Arial, sans-serif" font-size="13.5" font-weight="500" fill="#e6edf3" text-anchor="start" >Why did the computer show up at work late?</text>
+  <text x="24" y="101" font-family="'Segoe UI', Ubuntu, 'Helvetica Neue', Arial, sans-serif" font-size="12.5" font-weight="600" fill="#58a6ff" text-anchor="start" >It had a hard drive.</text>
+</svg>

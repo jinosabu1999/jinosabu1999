@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="120" viewBox="0 0 1200 120" fill="none" role="img" aria-labelledby="title">
+  <title id="title">Thanks for visiting Jino Sabu's profile</title>
+  <defs>
+    <linearGradient id="fbg" x1="0" y1="0" x2="1200" y2="120" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#010409"/>
+      <stop offset="1" stop-color="#0d1117"/>
+    </linearGradient>
+    <linearGradient id="fline" x1="0" y1="0" x2="1200" y2="0" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#58a6ff"/>
+      <stop offset="0.5" stop-color="#bc8cff"/>
+      <stop offset="1" stop-color="#f778ba"/>
+    </linearGradient>
+    <pattern id="fgrid" width="44" height="44" patternUnits="userSpaceOnUse">
+      <path d="M44 0H0V44" stroke="#30363d" stroke-opacity="0.25" stroke-width="0.7" fill="none"/>
+    </pattern>
+    <clipPath id="fframe"><rect width="1200" height="120" rx="22"/></clipPath>
+  </defs>
+  <g clip-path="url(#fframe)">
+    <rect width="1200" height="120" fill="url(#fbg)"/>
+    <rect width="1200" height="120" fill="url(#fgrid)"/>
+    <rect width="1200" height="3" fill="url(#fline)"/>
+    <path d="M0 26 Q150 2 300 26 T600 26 T900 26 T1200 26" stroke="url(#fline)" stroke-width="1.4" stroke-opacity="0.55" fill="none">
+      <animate attributeName="d" values="M0 26 Q150 2 300 26 T600 26 T900 26 T1200 26;M0 26 Q150 50 300 26 T600 26 T900 26 T1200 26;M0 26 Q150 2 300 26 T600 26 T900 26 T1200 26" dur="9s" repeatCount="indefinite"/>
+    </path>
+    <text x="600" y="70" font-family="'Segoe UI', Arial, sans-serif" font-size="25" font-weight="700" fill="#e6edf3" text-anchor="middle">Thanks for stopping by!</text>
+    <text x="600" y="98" font-family="'SFMono-Regular', Consolas, Menlo, monospace" font-size="13" fill="#7d8590" text-anchor="middle">Let's connect and build something amazing together.</text>
+  </g>
+  <rect x="0.5" y="0.5" width="1199" height="119" rx="21.5" stroke="#30363d" stroke-opacity="0.7"/>
+</svg>
