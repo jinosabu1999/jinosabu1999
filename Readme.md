@@ -147,11 +147,11 @@ I'm **Jino Sabu** — a **mechanical engineer turned frontend developer** from *
 ## ⚡ Recent Activity
 
 <!--START_SECTION:activity-->
-- 🚀 Pushed updates to [jinosabu1999/About-Me](https://github.com/jinosabu1999/About-Me) (`main`) · 1d ago
-- 🚀 Pushed updates to [jinosabu1999/Sonora](https://github.com/jinosabu1999/Sonora) (`main`) · 2d ago
-- 🚀 Pushed updates to [jinosabu1999/Lumiere](https://github.com/jinosabu1999/Lumiere) (`main`) · 4d ago
+- 🚀 Pushed updates to [jinosabu1999/jinosabu1999](https://github.com/jinosabu1999/jinosabu1999) (`main`) · 23h ago
+- 🚀 Pushed updates to [jinosabu1999/About-Me](https://github.com/jinosabu1999/About-Me) (`main`) · 2d ago
+- 🚀 Pushed updates to [jinosabu1999/Sonora](https://github.com/jinosabu1999/Sonora) (`main`) · 3d ago
+- 🚀 Pushed updates to [jinosabu1999/Lumiere](https://github.com/jinosabu1999/Lumiere) (`main`) · 5d ago
 - ⭐ Starred [jinosabu1999/Sonora](https://github.com/jinosabu1999/Sonora) · Nov 16, 2026
-- 🚀 Pushed updates to [jinosabu1999/Carroms-Pool](https://github.com/jinosabu1999/Carroms-Pool) (`main`) · Nov 13, 2026
 <!--END_SECTION:activity-->
 
 ---
