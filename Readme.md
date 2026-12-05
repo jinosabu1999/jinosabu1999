@@ -147,11 +147,11 @@ I'm **Jino Sabu** — a **mechanical engineer turned frontend developer** from *
 ## ⚡ Recent Activity
 
 <!--START_SECTION:activity-->
-- 🔀 Merged PR [#3](None) in [jinosabu1999/Notes-App](https://github.com/jinosabu1999/Notes-App) · 21h ago
-- 🔀 Merged PR [#2](None) in [jinosabu1999/Notes-App](https://github.com/jinosabu1999/Notes-App) · 21h ago
-- 🔀 Merged PR [#1](None) in [jinosabu1999/Notes-App](https://github.com/jinosabu1999/Notes-App) · 21h ago
-- 🚀 Pushed updates to [jinosabu1999/Notes-App](https://github.com/jinosabu1999/Notes-App) (`897651f7-notes-app`) · 22h ago
-- 📦 Created branch `arena/897651f7-notes-app` in [jinosabu1999/Notes-App](https://github.com/jinosabu1999/Notes-App) · 22h ago
+- 🔀 Merged PR [#3](None) in [jinosabu1999/Notes-App](https://github.com/jinosabu1999/Notes-App) · 1d ago
+- 🔀 Merged PR [#2](None) in [jinosabu1999/Notes-App](https://github.com/jinosabu1999/Notes-App) · 1d ago
+- 🔀 Merged PR [#1](None) in [jinosabu1999/Notes-App](https://github.com/jinosabu1999/Notes-App) · 1d ago
+- 🚀 Pushed updates to [jinosabu1999/Notes-App](https://github.com/jinosabu1999/Notes-App) (`897651f7-notes-app`) · 1d ago
+- 📦 Created branch `arena/897651f7-notes-app` in [jinosabu1999/Notes-App](https://github.com/jinosabu1999/Notes-App) · 1d ago
 <!--END_SECTION:activity-->
 
 ---
