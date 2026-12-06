@@ -83,7 +83,7 @@ HTML · [Live demo](https://jinosabu1999.github.io/Periodic-Table/) · [Source c
 | 🖼️ **Lumiere** | Image editor and image resizer app | HTML | [Live](https://jinosabu1999.github.io/Lumiere/) · [Code](https://github.com/jinosabu1999/Lumiere) |
 | 🐍 **Snake Game** | The classic snake game with smooth controls and scoring. | HTML | [Live](https://jinosabu1999.github.io/Snake-Game/) · [Code](https://github.com/jinosabu1999/Snake-Game) |
 | 🧪 **Periodic Table** | Interactive periodic table for exploring the elements. | HTML | [Live](https://jinosabu1999.github.io/Periodic-Table/) · [Code](https://github.com/jinosabu1999/Periodic-Table) |
-| 🔳 **QR Code Generator** | Generate QR codes instantly, right in the browser. | HTML | [Live](https://jinosabu1999.github.io/QR-Code-Generator/) · [Code](https://github.com/jinosabu1999/QR-Code-Generator) |
+| 🔳 **QR Code Generator** | Generate QR codes instantly, right in the browser. | HTML · JavaScript | [Live](https://jinosabu1999.github.io/QR-Code-Generator/) · [Code](https://github.com/jinosabu1999/QR-Code-Generator) |
 | 🎙️ **Speech To Text** | This is a speech to text app | HTML | [Live](https://jinosabu1999.github.io/Speech-To-Text/) · [Code](https://github.com/jinosabu1999/Speech-To-Text) |
 
 <details>
@@ -94,11 +94,11 @@ HTML · [Live demo](https://jinosabu1999.github.io/Periodic-Table/) · [Source c
 | :--- | :--- | :--- | :---: |
 | 🎱 **Carroms Pool** | A browser-based carrom board game. | HTML | [Live](https://jinosabu1999.github.io/Carroms-Pool/) · [Code](https://github.com/jinosabu1999/Carroms-Pool) |
 | ❌ **Tic-Tac-Toe** | The classic two-player game. | HTML | [Live](https://jinosabu1999.github.io/Tic-Tac-Toe/) · [Code](https://github.com/jinosabu1999/Tic-Tac-Toe) |
-| 🙋 **About Me** | A personal landing page introducing Jino Sabu. | HTML | [Live](https://jinosabu1999.github.io/About-Me/) · [Code](https://github.com/jinosabu1999/About-Me) |
+| 🙋 **About Me** | A personal landing page introducing Jino Sabu. | HTML · JavaScript | [Live](https://jinosabu1999.github.io/About-Me/) · [Code](https://github.com/jinosabu1999/About-Me) |
 | 📅 **Calendar** | A clean, interactive calendar UI. | HTML | [Live](https://jinosabu1999.github.io/Calendar/) · [Code](https://github.com/jinosabu1999/Calendar) |
 | 🧮 **Calculator** | A simple, responsive calculator. | HTML | [Live](https://jinosabu1999.github.io/Calculator/) · [Code](https://github.com/jinosabu1999/Calculator) |
 | 🎨 **Color Palette Generator** | Generate and explore color palettes. | HTML | [Live](https://jinosabu1999.github.io/Color-Palette-Generator/) · [Code](https://github.com/jinosabu1999/Color-Palette-Generator) |
-| 🐤 **Flappy Bird Game** | A browser-based Flappy Bird clone. | HTML | [Live](https://jinosabu1999.github.io/Flappy-Bird-Game/) · [Code](https://github.com/jinosabu1999/Flappy-Bird-Game) |
+| 🐤 **Flappy Bird Game** | A browser-based Flappy Bird clone. | HTML · JavaScript | [Live](https://jinosabu1999.github.io/Flappy-Bird-Game/) · [Code](https://github.com/jinosabu1999/Flappy-Bird-Game) |
 | 🔊 **Text To Speech** | Convert written text into spoken audio. | HTML | [Live](https://jinosabu1999.github.io/Text-To-Speech/) · [Code](https://github.com/jinosabu1999/Text-To-Speech) |
 | ✅ **To-Do List** | Add, complete, and manage daily tasks. | HTML | [Live](https://jinosabu1999.github.io/To-Do-List/) · [Code](https://github.com/jinosabu1999/To-Do-List) |
 | ⏳ **Countdown Timer** | Countdown Timer is a web application built using HTML, CSS, and JavaScript. This timer allows users to… | HTML | [Code](https://github.com/jinosabu1999/Countdown-Timer) |
