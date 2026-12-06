@@ -5,6 +5,7 @@ Zero third-party dependencies. Uses only the Python standard library.
 Runs locally or inside GitHub Actions (set GITHUB_TOKEN for higher rate limits).
 """
 
+import base64
 import html
 import json
 import math
@@ -16,12 +17,25 @@ import urllib.request
 from datetime import date, datetime, timedelta
 from pathlib import Path
 
+from profile_data import (
+    collect_projects,
+    fetch_repositories,
+    render_projects_markdown,
+    save_inventory,
+    select_featured,
+    select_spotlight,
+)
+
 USERNAME = "jinosabu1999"
 ROOT = Path(__file__).resolve().parent.parent
 ASSETS = ROOT / "assets"
 CACHE = ASSETS / "data.json"
+README = ROOT / "Readme.md"
 TOKEN = os.environ.get("GITHUB_TOKEN", "").strip()
 TODAY = date.today()
+PROJECT_START = "<!--START_SECTION:projects-->"
+PROJECT_END = "<!--END_SECTION:projects-->"
+SHOTS = ASSETS / "project-shots"
 
 FONT = "'Segoe UI', Ubuntu, 'Helvetica Neue', Arial, sans-serif"
 MONO = "'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace"
@@ -135,38 +149,24 @@ def fetch_contributions():
     return profile, last_year, sorted(days.values(), key=lambda c: c["date"])
 
 
-def fetch_repos():
-    repos = []
-    for page in range(1, 4):
-        try:
-            batch = json.loads(http_get(
-                f"https://api.github.com/users/{USERNAME}/repos"
-                f"?per_page=100&page={page}&type=owner&sort=pushed"
-            ))
-        except Exception as exc:  # noqa: BLE001
-            print(f"warn: repos page {page} failed ({exc})", file=sys.stderr)
-            break
-        if not batch:
-            break
-        repos.extend(batch)
-        if len(batch) < 100:
-            break
-    return repos
-
-
 def fetch_languages(repos):
-    totals = {}
+    totals, per_repo = {}, {}
+    attempts = failures = 0
     for repo in repos:
         if repo.get("fork"):
             continue
+        attempts += 1
         try:
             data = json.loads(http_get(repo["languages_url"]))
         except Exception as exc:  # noqa: BLE001
+            failures += 1
             print(f"warn: languages {repo['name']} failed ({exc})", file=sys.stderr)
             continue
+        ranked = sorted(data.items(), key=lambda kv: kv[1], reverse=True)
+        per_repo[str(repo["id"])] = [lang for lang, _size in ranked[:4]]
         for lang, size in data.items():
             totals[lang] = totals.get(lang, 0) + size
-    return dict(sorted(totals.items(), key=lambda kv: kv[1], reverse=True))
+    return dict(sorted(totals.items(), key=lambda kv: kv[1], reverse=True)), per_repo, attempts, failures
 
 
 def search_count(query, accept="application/vnd.github+json"):
@@ -287,6 +287,10 @@ def icon(name, x, y, color, size=16):
         "users": '<circle cx="6" cy="5" r="2.6" stroke="{c}" stroke-width="1.5"/><path d="M1.5 14a4.5 4.5 0 0 1 9 0" stroke="{c}" stroke-width="1.5" stroke-linecap="round"/><circle cx="11.5" cy="5.6" r="2" stroke="{c}" stroke-width="1.4"/><path d="M 11 9.8 a 3.6 3.6 0 0 1 3.4 3.7" stroke="{c}" stroke-width="1.4" stroke-linecap="round"/>',
         "flame": '<path d="M 8 1 c 0.7 2 -1 3 -1 4.8 c 0 1 0.7 1.7 1.5 1.7 c 0.9 0 1.5 -0.8 1.5 -1.7 c 1.4 1 2.5 2.7 2.5 4.4 A 4.5 4.5 0 0 1 8 15 a 4.5 4.5 0 0 1 -4.5 -4.8 C 3.5 7.7 5.7 5.4 8 1 z" stroke="{c}" stroke-width="1.4" stroke-linejoin="round"/>',
         "calendar": '<rect x="1.8" y="3" width="12.4" height="11" rx="2" stroke="{c}" stroke-width="1.4"/><path d="M1.8 6.5h12.4M5 1.5v3M11 1.5v3" stroke="{c}" stroke-width="1.4" stroke-linecap="round"/>',
+        "rocket": '<path d="M8 1c3.2 1.4 4.8 4.1 4.5 7.4l-3 3H6.5l-3-3C3.2 5.1 4.8 2.4 8 1z" stroke="{c}" stroke-width="1.4" stroke-linejoin="round"/><circle cx="8" cy="6.3" r="1.5" stroke="{c}" stroke-width="1.3"/><path d="M5.5 11.5L4 15l3.4-1.7M10.5 11.5L12 15l-3.4-1.7" stroke="{c}" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>',
+        "code": '<path d="M5.5 4L1.5 8l4 4M10.5 4l4 4-4 4M9 2l-2 12" stroke="{c}" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>',
+        "trophy": '<path d="M4.5 2h7v3.2a3.5 3.5 0 0 1 -7 0V2zM4.5 3.5H2.5v1A3.5 3.5 0 0 0 6 8M11.5 3.5h2v1A3.5 3.5 0 0 1 10 8M8 8.7V12M5 14h6M6 12h4v2" stroke="{c}" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>',
+        "lock": '<rect x="3" y="7" width="10" height="7" rx="1.8" stroke="{c}" stroke-width="1.4"/><path d="M5.5 7V5a2.5 2.5 0 0 1 5 0v2" stroke="{c}" stroke-width="1.4" stroke-linecap="round"/>',
     }
     body = paths[name].format(c=color)
     return f'  <g transform="translate({x} {y}) scale({s:.3f})">{body}</g>'
@@ -465,6 +469,218 @@ def render_snake(last_year, theme):
     return "\n".join(out)
 
 
+
+def wrap_text(value, width, max_lines):
+    """Word-wrap SVG text with a graceful ellipsis."""
+    words = str(value).split()
+    lines, current = [], ""
+    for word in words:
+        candidate = f"{current} {word}".strip()
+        if len(candidate) <= width:
+            current = candidate
+            continue
+        if current:
+            lines.append(current)
+        current = word
+        if len(lines) == max_lines:
+            break
+    if current and len(lines) < max_lines:
+        lines.append(current)
+    if len(lines) > max_lines:
+        lines = lines[:max_lines]
+    if len(lines) == max_lines:
+        used = " ".join(lines)
+        if len(used) < len(str(value).strip()):
+            lines[-1] = lines[-1].rstrip(". ") + "…"
+    return lines
+
+
+def build_achievements(data, project_count, live_count):
+    specs = [
+        ("Project Builder", "repo", project_count, [10, 25, 50], "repos", "pink"),
+        ("Live Shipper", "rocket", live_count, [5, 10, 20], "live apps", "green"),
+        ("Star Collector", "star", data["stars"], [10, 50, 100], "stars", "orange"),
+        ("Code Explorer", "code", len(data["languages"]), [5, 8, 12], "languages", "accent"),
+        ("Pull Request Pro", "pr", data["prs"], [1, 10, 50], "PRs", "purple"),
+        ("Community", "users", data["followers"], [5, 25, 100], "followers", "accent"),
+    ]
+    achievements = []
+    for title, icon_name, value, tiers, unit, color in specs:
+        value = int(value or 0)
+        target = next((tier for tier in tiers if value < tier), None)
+        achievements.append({
+            "title": title,
+            "icon": icon_name,
+            "value": value,
+            "unit": unit,
+            "target": target,
+            "unlocked": value >= tiers[0],
+            "color": color,
+            "progress": 1.0 if target is None else min(value / target, 1.0),
+        })
+    return achievements
+
+
+def render_achievements(achievements, theme):
+    t = THEMES[theme]
+    w, h = 900, 260
+    unlocked = sum(1 for item in achievements if item["unlocked"])
+    out = [svg_open(w, h, f"{USERNAME} achievements and milestones", theme)]
+    out.append(text(24, 36, "Achievements & Milestones", 17, t["title"], 700))
+    out.append(text(24, 55, "Milestones unlocked automatically from public GitHub activity", 11.5, t["muted"]))
+    pill = f"{unlocked} / {len(achievements)} unlocked"
+    out.append(
+        f'  <rect x="{w - 154}" y="23" width="130" height="27" rx="13.5" '
+        f'fill="{t["track"]}" stroke="{t["border"]}"/>'
+    )
+    out.append(text(w - 89, 41, pill, 11, t["green"] if unlocked else t["muted"], 600, anchor="middle"))
+    tile_w, tile_h = 272, 84
+    for index, item in enumerate(achievements):
+        col, row = index % 3, index // 3
+        x, y = 24 + col * 288, 72 + row * 94
+        color = t[item["color"]] if item["unlocked"] else t["muted"]
+        out.append(
+            f'  <rect x="{x}" y="{y}" width="{tile_w}" height="{tile_h}" rx="10" '
+            f'fill="{t["track"]}" stroke="{color if item["unlocked"] else t["border"]}" '
+            f'stroke-opacity="{1 if item["unlocked"] else 0.7}"/>'
+        )
+        out.append(
+            f'  <rect x="{x + 12}" y="{y + 12}" width="32" height="32" rx="9" '
+            f'fill="{color}" fill-opacity="{0.14 if item["unlocked"] else 0.07}"/>'
+        )
+        out.append(icon(item["icon"], x + 19, y + 19, color, 18))
+        out.append(text(x + 54, y + 25, item["title"], 12, t["title"] if item["unlocked"] else t["muted"], 650))
+        status_x = x + tile_w - 22
+        if item["unlocked"]:
+            out.append(
+                f'  <circle cx="{status_x}" cy="{y + 20}" r="8" fill="{t["green"]}" fill-opacity="0.16"/>'
+            )
+            out.append(
+                f'  <path d="M{status_x - 4} {y + 20}l2.6 2.6 4.8-5" stroke="{t["green"]}" '
+                f'stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" fill="none"/>'
+            )
+        else:
+            out.append(icon("lock", status_x - 7, y + 13, t["muted"], 14))
+        out.append(text(x + 16, y + 53, fmt(item["value"]), 18, t["title"] if item["unlocked"] else t["muted"], 700))
+        detail = (
+            f'{item["value"]} / {item["target"]} {item["unit"]}'
+            if item["target"] is not None else f'{item["value"]} {item["unit"]} · top tier'
+        )
+        out.append(text(x + 16, y + 70, detail, 10.5, t["muted"]))
+        bar_y = y + tile_h - 3
+        out.append(
+            f'  <rect x="{x + 10}" y="{bar_y}" width="{tile_w - 20}" height="2" rx="1" fill="{t["border"]}"/>'
+        )
+        if item["progress"] > 0:
+            out.append(
+                f'  <rect x="{x + 10}" y="{bar_y}" width="{(tile_w - 20) * item["progress"]:.1f}" '
+                f'height="2" rx="1" fill="{color}"/>'
+            )
+    out.append("</svg>")
+    return "\n".join(out)
+
+
+def project_initials(name):
+    words = [word for word in re.split(r"[^A-Za-z0-9]+", name) if word]
+    return "".join(word[0] for word in words[:2]).upper() or "APP"
+
+
+def render_spotlight(project, theme, today=None):
+    t = THEMES[theme]
+    today = today or TODAY
+    w, h = 1200, 480
+    out = [svg_open(w, h, f"{project['display']} project spotlight", theme)]
+    out.append(text(26, 40, "Project Spotlight", 17, t["title"], 700))
+    out.append(text(w - 26, 40, today.strftime("%B %Y"), 12, t["muted"], 500, anchor="end"))
+
+    sx, sy, sw, sh = 26, 72, 600, 370
+    out.append(
+        f'  <defs><clipPath id="shotClip"><rect x="{sx}" y="{sy}" width="{sw}" height="{sh}" rx="14"/></clipPath></defs>'
+    )
+    shot = SHOTS / f"{project['slug']}.jpg"
+    if shot.exists() and shot.stat().st_size > 1000:
+        encoded = base64.b64encode(shot.read_bytes()).decode("ascii")
+        out.append(
+            f'  <g clip-path="url(#shotClip)"><rect x="{sx}" y="{sy}" width="{sw}" height="{sh}" fill="{t["track"]}"/>'
+            f'<image x="{sx}" y="{sy}" width="{sw}" height="{sh}" preserveAspectRatio="xMidYMid slice" '
+            f'href="data:image/jpeg;base64,{encoded}"/></g>'
+        )
+    else:
+        out.append(
+            f'  <g clip-path="url(#shotClip)"><rect x="{sx}" y="{sy}" width="{sw}" height="{sh}" fill="{t["track"]}"/>'
+            f'<circle cx="{sx + 100}" cy="{sy + 70}" r="150" fill="{t["accent"]}" fill-opacity="0.10"/>'
+            f'<circle cx="{sx + 500}" cy="{sy + 300}" r="180" fill="{t["purple"]}" fill-opacity="0.10"/>'
+            f'<path d="M{sx} {sy + 300}L{sx + 170} {sy + 160}L{sx + 285} {sy + 265}L{sx + 410} {sy + 120}L{sx + 600} {sy + 280}V{sy + sh}H{sx}Z" '
+            f'fill="{t["accent"]}" fill-opacity="0.10"/></g>'
+        )
+        out.append(text(sx + sw / 2, sy + 190, project_initials(project["display"]), 72, t["title"], 750, anchor="middle"))
+        out.append(text(sx + sw / 2, sy + 228, "LIVE PROJECT", 12, t["muted"], 600, anchor="middle"))
+    out.append(
+        f'  <rect x="{sx}" y="{sy}" width="{sw}" height="{sh}" rx="14" stroke="{t["border"]}"/>'
+    )
+
+    rx = 666
+    out.append(
+        f'  <rect x="{rx}" y="82" width="132" height="25" rx="12.5" fill="{t["accent"]}" fill-opacity="0.13"/>'
+    )
+    out.append(text(rx + 66, 99, "MONTHLY PICK", 10, t["accent"], 700, anchor="middle"))
+    name_lines = wrap_text(project["display"], 22, 2)
+    y = 145
+    for line in name_lines:
+        out.append(text(rx, y, line, 30, t["title"], 750))
+        y += 36
+    y += 10
+    for line in wrap_text(project["description"], 48, 3):
+        out.append(text(rx, y, line, 14.5, t["muted"]))
+        y += 23
+    y += 12
+    x = rx
+    for tech in project["tech"][:3]:
+        width = max(54, len(tech) * 7.2 + 20)
+        if x + width > w - 26:
+            break
+        out.append(
+            f'  <rect x="{x}" y="{y - 15}" width="{width:.1f}" height="25" rx="12.5" '
+            f'fill="{t["track"]}" stroke="{t["border"]}"/>'
+        )
+        out.append(text(x + width / 2, y + 2, tech, 10.5, t["text"], 600, anchor="middle"))
+        x += width + 8
+    out.append(icon("star", rx, 364, t["orange"], 16))
+    out.append(text(rx + 24, 377, fmt(project["stars"]), 13, t["text"], 700))
+    out.append(icon("repo", rx + 94, 364, t["purple"], 16))
+    out.append(text(rx + 122, 377, project["language"] or "Open source", 12, t["muted"]))
+    out.append(f'  <circle cx="{rx + 5}" cy="414" r="5" fill="{t["green"]}"/>')
+    out.append(text(rx + 19, 419, "Live demo available", 13, t["green"], 650))
+    out.append(text(w - 26, 419, f"github.com/{USERNAME}/{project['name']}", 11, t["muted"], 400, anchor="end", family=MONO))
+    out.append("</svg>")
+    return "\n".join(out)
+
+
+def update_readme_projects(projects, featured, spotlight):
+    text_now = README.read_text()
+    pattern = re.compile(re.escape(PROJECT_START) + r"(.*?)" + re.escape(PROJECT_END), re.DOTALL)
+    if not pattern.search(text_now):
+        raise SystemExit("project markers not found in Readme.md")
+    block = (
+        PROJECT_START
+        + "\n<!-- Generated automatically from live GitHub repositories. Do not edit this block. -->\n"
+        + render_projects_markdown(projects, featured, spotlight, TODAY)
+        + "\n"
+        + PROJECT_END
+    )
+    README.write_text(pattern.sub(lambda _match: block, text_now))
+
+
+def cleanup_stale_files(projects):
+    for obsolete in ("skyline-dark.svg", "skyline-light.svg", "joke-dark.svg", "joke-light.svg"):
+        (ASSETS / obsolete).unlink(missing_ok=True)
+    valid = {Path(p["screenshot"]).name for p in projects}
+    if SHOTS.exists():
+        for path in SHOTS.glob("*.jpg"):
+            if path.name not in valid:
+                path.unlink(missing_ok=True)
+
+
 def load_cache():
     if CACHE.exists():
         try:
@@ -476,10 +692,17 @@ def load_cache():
 
 def main():
     ASSETS.mkdir(exist_ok=True)
+    SHOTS.mkdir(exist_ok=True)
     cache = load_cache()
     profile, last_year, all_days = fetch_contributions()
-    repos = fetch_repos()
-    languages = fetch_languages(repos) if repos else {}
+    repos = fetch_repositories()
+    if not repos:
+        raise SystemExit("Repository inventory is empty; refusing to erase the profile.")
+    languages, language_map, language_attempts, language_failures = fetch_languages(repos)
+    # A partial API outage must not replace a previously healthy language profile.
+    if cache.get("languages") and language_failures > max(2, language_attempts // 3):
+        print("warn: keeping cached languages after partial API failure", file=sys.stderr)
+        languages = cache["languages"]
 
     stars = sum(r.get("stargazers_count", 0) for r in repos if not r.get("fork"))
     prs = search_count(f"author:{USERNAME}+type:pr")
@@ -488,11 +711,18 @@ def main():
 
     public_repos = profile.get("public_repos")
     if public_repos is None:
-        public_repos = len(repos) if repos else cache.get("repos", 0)
+        public_repos = cache.get("repos", len(repos))
     followers = profile.get("followers")
     if followers is None:
         followers = cache.get("followers", 0)
     join_date = profile.get("created_at") or cache.get("profile", {}).get("created_at")
+
+    projects = collect_projects(check_live=True, repos=repos, language_map=language_map)
+    featured = select_featured(projects)
+    spotlight = select_spotlight(projects, TODAY)
+    live_count = sum(1 for project in projects if project["live"])
+    save_inventory(projects, featured, spotlight)
+    cleanup_stale_files(projects)
 
     data = {
         "stars": stars if repos else cache.get("stars", 0),
@@ -511,10 +741,17 @@ def main():
             "followers": followers,
             "created_at": join_date,
         },
+        "projects": len(projects),
+        "live_apps": live_count,
         "updated": TODAY.isoformat(),
     }
     if not data["languages"]:
         data["languages"] = {"HTML": 1}
+    achievements = build_achievements(data, len(projects), live_count)
+    data["achievements"] = {
+        "unlocked": sum(1 for item in achievements if item["unlocked"]),
+        "total": len(achievements),
+    }
     if not last_year:
         last_year = cache.get("snake_days", [])
     if last_year:
@@ -525,11 +762,17 @@ def main():
         (ASSETS / f"stats-{theme}.svg").write_text(render_stats(data, theme))
         (ASSETS / f"toolbox-{theme}.svg").write_text(render_toolbox(theme))
         (ASSETS / f"streak-{theme}.svg").write_text(render_streak(data["streak"], theme))
+        (ASSETS / f"achievements-{theme}.svg").write_text(render_achievements(achievements, theme))
+        if spotlight:
+            (ASSETS / f"spotlight-{theme}.svg").write_text(render_spotlight(spotlight, theme, TODAY))
         if last_year:
             (ASSETS / f"snake-{theme}.svg").write_text(render_snake(last_year, theme))
 
+    update_readme_projects(projects, featured, spotlight)
     print(json.dumps({k: v for k, v in data.items() if k != "languages"}, indent=2))
     print("languages:", data["languages"])
+    print("spotlight:", spotlight["name"] if spotlight else "none")
+    print("projects:", len(projects), "live:", live_count)
     print("cards written to", ASSETS)
 
 
