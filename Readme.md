@@ -128,22 +128,6 @@ I'm **Jino Sabu** — a **mechanical engineer turned frontend developer** from *
 
 ---
 
-## 🌆 3D Contribution Skyline
-
-<p align="center">
-  <i>A year of contributions in auto-rotating 3D — pure SVG, no JavaScript, regenerated daily.</i>
-</p>
-
-<div align="center">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="./assets/skyline-dark.svg" />
-    <source media="(prefers-color-scheme: light)" srcset="./assets/skyline-light.svg" />
-    <img src="./assets/skyline-dark.svg" alt="Animated 3D contribution skyline" width="92%" />
-  </picture>
-</div>
-
----
-
 ## ⚡ Recent Activity
 
 <!--START_SECTION:activity-->
@@ -153,18 +137,6 @@ I'm **Jino Sabu** — a **mechanical engineer turned frontend developer** from *
 - 🚀 Pushed updates to [jinosabu1999/Notes-App](https://github.com/jinosabu1999/Notes-App) (`897651f7-notes-app`) · 1d ago
 - 📦 Created branch `arena/897651f7-notes-app` in [jinosabu1999/Notes-App](https://github.com/jinosabu1999/Notes-App) · 1d ago
 <!--END_SECTION:activity-->
-
----
-
-## 😄 Dev Joke of the Day
-
-<div align="center">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="./assets/joke-dark.svg" />
-    <source media="(prefers-color-scheme: light)" srcset="./assets/joke-light.svg" />
-    <img src="./assets/joke-dark.svg" alt="Developer joke of the day" width="88%" />
-  </picture>
-</div>
 
 ---
 
