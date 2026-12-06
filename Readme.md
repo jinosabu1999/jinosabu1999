@@ -73,7 +73,7 @@ I'm **Jino Sabu** — a **mechanical engineer turned frontend developer** from *
 | Project | What it does | Links |
 | :--- | :--- | :---: |
 | ✅ **To-Do List** | Add, complete, and manage daily tasks. | [Live](https://jinosabu1999.github.io/To-Do-List/) · [Code](https://github.com/jinosabu1999/To-Do-List) |
-| 📝 **Notes App** | Create, edit, and organize notes. | [Live](https://jinosabu1999.github.io/Notes-App/) · [Code](https://github.com/jinosabu1999/Notes-App) |
+| 🎱 **Carroms Pool** | A browser-based carrom board game. | [Live](https://jinosabu1999.github.io/Carroms-Pool/) · [Code](https://github.com/jinosabu1999/Carroms-Pool) |
 | 📅 **Calendar** | A clean, interactive calendar UI. | [Live](https://jinosabu1999.github.io/Calendar/) · [Code](https://github.com/jinosabu1999/Calendar) |
 | ❌ **Tic-Tac-Toe** | The classic two-player game. | [Live](https://jinosabu1999.github.io/Tic-Tac-Toe/) · [Code](https://github.com/jinosabu1999/Tic-Tac-Toe) |
 | 🐤 **Flappy Bird** | A browser-based Flappy Bird clone. | [Live](https://jinosabu1999.github.io/Flappy-Bird-Game/) · [Code](https://github.com/jinosabu1999/Flappy-Bird-Game) |
