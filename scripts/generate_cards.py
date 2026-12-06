@@ -43,34 +43,6 @@ THEMES = {
     },
 }
 
-JOKES = [
-    ("Why do programmers prefer dark mode?", "Because light attracts bugs."),
-    ("Why did the developer go broke?", "Because they used up all their cache."),
-    ("How many programmers does it take to change a light bulb?", "None — that is a hardware problem."),
-    ("Why do Java developers wear glasses?", "Because they do not C#."),
-    ("A SQL query walks into a bar and sees two tables.", "It asks: Mind if I JOIN you?"),
-    ("Why was the JavaScript developer sad?", "They did not Node how to Express themselves."),
-    ("What is a programmer's favorite hangout place?", "The Foo Bar."),
-    ("Why did the functions stop calling each other?", "Because they had too many arguments."),
-    ("What do you call a programmer from Finland?", "Nerdic."),
-    ("Why did the computer show up at work late?", "It had a hard drive."),
-    ("What is a programmer's favorite snack?", "Microchips."),
-    ("Why do programmers hate nature?", "It has too many bugs and no debugging tools."),
-    ("What did the router say to the doctor?", "It hurts when IP."),
-    ("Why was the developer unhappy at their job?", "They wanted arrays."),
-    ("How do you comfort a JavaScript bug?", "You console it."),
-    ("Why did the database administrator leave his wife?", "She had one-to-many relationships."),
-    ("What is the object-oriented way to become wealthy?", "Inheritance."),
-    ("Why did the web developer walk out of the restaurant?", "The layout was not responsive."),
-    ("What do you call 8 hobbits?", "A hobbyte."),
-    ("Why did the CSS developer break up?", "There was no commitment — just floats."),
-    ("What is a snake's favorite language?", "Python."),
-    ("Why did the Git user get promoted?", "They knew how to commit."),
-    ("What did the HTML say to the CSS?", "You style me."),
-    ("Why do Python programmers prefer snakes?", "Because they hate curly braces."),
-]
-
-
 LANG_COLORS = {
     "HTML": "#e34c26", "CSS": "#563d7c", "JavaScript": "#f1e05a",
     "TypeScript": "#3178c6", "Python": "#3572A5", "Java": "#b07219",
@@ -372,90 +344,6 @@ def render_toolbox(theme):
     return "\n".join(out)
 
 
-def render_skyline(days, theme):
-    """Auto-rotating isometric 3D contribution skyline (pure SMIL, no JS)."""
-    t = THEMES[theme]
-    levels = {(d["row"], d["col"]): d["level"] for d in days}
-    cols = max((d["col"] for d in days), default=51) + 1
-    rows = 7
-    w, h = 820, 380
-    scale, z_scale = 9.0, 7.0
-    cx, cy = (cols - 1) / 2, (rows - 1) / 2
-    frames = [-28, -14, 0, 14, 28, 14, 0, -14, -28]
-
-    def project(x, y, z, angle):
-        x, y = x - cx, y - cy
-        a = math.radians(angle)
-        xr = x * math.cos(a) - y * math.sin(a)
-        yr = x * math.sin(a) + y * math.cos(a)
-        return (w / 2 + (xr - yr) * 0.866 * scale,
-                h / 2 + (xr + yr) * 0.5 * scale - z + 12)
-
-    def points(seq):
-        return " ".join(f"{x:.1f},{y:.1f}" for x, y in seq)
-
-    out = [svg_open(w, h, f"{USERNAME} auto-rotating 3D contribution skyline", theme)]
-    out.append(text(24, 36, "3D Contribution Skyline", 17, t["title"], 700))
-    out.append(text(24, 55, "Auto-rotating · each block is a day", 11.5,
-                    t["muted"], family=MONO))
-
-    cells = sorted(((c, r) for c in range(cols) for r in range(rows)),
-                   key=lambda cr: (cr[0] + cr[1], cr[0]))
-    for col, row in cells:
-        lvl = levels.get((row, col), 0)
-        z = lvl * z_scale
-        top = t["cells"][min(lvl, 4)]
-        faces = []
-        if lvl > 0:
-            faces.append(("side_x", shade(top, 0.78)))
-            faces.append(("side_y", shade(top, 0.58)))
-        faces.append(("top", top))
-        for kind, color in faces:
-            per_frame = []
-            for angle in frames:
-                if kind == "top":
-                    seq = [project(col, row, z, angle),
-                           project(col + 1, row, z, angle),
-                           project(col + 1, row + 1, z, angle),
-                           project(col, row + 1, z, angle)]
-                elif kind == "side_x":
-                    seq = [project(col + 1, row, z, angle),
-                           project(col + 1, row + 1, z, angle),
-                           project(col + 1, row + 1, 0, angle),
-                           project(col + 1, row, 0, angle)]
-                else:
-                    seq = [project(col, row + 1, z, angle),
-                           project(col + 1, row + 1, z, angle),
-                           project(col + 1, row + 1, 0, angle),
-                           project(col, row + 1, 0, angle)]
-                per_frame.append(points(seq))
-            out.append(
-                f'  <polygon points="{per_frame[0]}" fill="{color}">'
-                f'<animate attributeName="points" dur="14s" repeatCount="indefinite" '
-                f'calcMode="linear" values="{";".join(per_frame)}"/></polygon>'
-            )
-    out.append(text(w - 24, h - 18,
-                    "Height = contribution level · auto-rotating 3D · refreshed daily",
-                    10, t["muted"], anchor="end"))
-    out.append("</svg>")
-    return "\n".join(out)
-
-
-def render_joke(theme):
-    t = THEMES[theme]
-    w, h = 820, 120
-    setup, punchline = JOKES[TODAY.toordinal() % len(JOKES)]
-    out = [svg_open(w, h, "Developer joke of the day", theme)]
-    out.append(text(24, 34, "Dev Joke of the Day", 15, t["title"], 700))
-    out.append(text(w - 24, 34, "new joke daily", 9.5, t["muted"], 400,
-                    anchor="end", family=MONO))
-    out.append(f'  <line x1="24" y1="48" x2="{w - 24}" y2="48" stroke="{t["border"]}" stroke-width="1"/>')
-    out.append(text(24, 76, setup, 13.5, t["text"], 500))
-    out.append(text(24, 101, punchline, 12.5, t["accent"], 600))
-    out.append("</svg>")
-    return "\n".join(out)
-
-
 def render_streak(streak, theme):
     t = THEMES[theme]
     w, h = 820, 150
@@ -637,10 +525,8 @@ def main():
         (ASSETS / f"stats-{theme}.svg").write_text(render_stats(data, theme))
         (ASSETS / f"toolbox-{theme}.svg").write_text(render_toolbox(theme))
         (ASSETS / f"streak-{theme}.svg").write_text(render_streak(data["streak"], theme))
-        (ASSETS / f"joke-{theme}.svg").write_text(render_joke(theme))
         if last_year:
             (ASSETS / f"snake-{theme}.svg").write_text(render_snake(last_year, theme))
-            (ASSETS / f"skyline-{theme}.svg").write_text(render_skyline(last_year, theme))
 
     print(json.dumps({k: v for k, v in data.items() if k != "languages"}, indent=2))
     print("languages:", data["languages"])
