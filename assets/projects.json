@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-06T09:49:53+00:00",
+  "generated": "2026-12-06T09:40:49+00:00",
   "spotlight": "periodic-table",
   "projects": [
     {
@@ -42,7 +42,7 @@
       "live_url": "https://jinosabu1999.github.io/Carroms-Pool/",
       "created_at": "2026-07-04T10:26:37Z",
       "pushed_at": "2026-11-13T06:40:56Z",
-      "score": 35,
+      "score": 40,
       "screenshot": "project-shots/carroms-pool.jpg",
       "featured": false
     },
@@ -64,7 +64,7 @@
       "live_url": "https://jinosabu1999.github.io/Tic-Tac-Toe/",
       "created_at": "2026-08-11T15:21:18Z",
       "pushed_at": "2026-08-12T09:36:07Z",
-      "score": 35,
+      "score": 40,
       "screenshot": "project-shots/tic-tac-toe.jpg",
       "featured": false
     },
@@ -77,8 +77,7 @@
       "description": "A personal landing page introducing Jino Sabu.",
       "language": "HTML",
       "tech": [
-        "HTML",
-        "JavaScript"
+        "HTML"
       ],
       "stars": 1,
       "forks": 0,
@@ -175,30 +174,8 @@
       "live_url": "https://jinosabu1999.github.io/Speech-To-Text/",
       "created_at": "2024-10-04T15:12:53Z",
       "pushed_at": "2026-07-13T15:51:21Z",
-      "score": 29,
+      "score": 30,
       "screenshot": "project-shots/speech-to-text.jpg",
-      "featured": true
-    },
-    {
-      "id": 1225245824,
-      "name": "Periodic-Table",
-      "slug": "periodic-table",
-      "display": "Periodic Table",
-      "emoji": "\ud83e\uddea",
-      "description": "Interactive periodic table for exploring the elements.",
-      "language": "HTML",
-      "tech": [
-        "HTML"
-      ],
-      "stars": 1,
-      "forks": 0,
-      "source_url": "https://github.com/jinosabu1999/Periodic-Table",
-      "live": true,
-      "live_url": "https://jinosabu1999.github.io/Periodic-Table/",
-      "created_at": "2026-04-30T05:03:11Z",
-      "pushed_at": "2026-10-16T05:04:34Z",
-      "score": 27,
-      "screenshot": "project-shots/periodic-table.jpg",
       "featured": true
     },
     {
@@ -219,7 +196,7 @@
       "live_url": "https://jinosabu1999.github.io/Calculator/",
       "created_at": "2026-07-04T11:09:50Z",
       "pushed_at": "2026-07-06T17:00:18Z",
-      "score": 22,
+      "score": 28,
       "screenshot": "project-shots/calculator.jpg",
       "featured": false
     },
@@ -241,7 +218,7 @@
       "live_url": "https://jinosabu1999.github.io/Color-Palette-Generator/",
       "created_at": "2024-10-04T15:08:36Z",
       "pushed_at": "2026-07-26T13:33:07Z",
-      "score": 22,
+      "score": 28,
       "screenshot": "project-shots/color-palette-generator.jpg",
       "featured": false
     },
@@ -254,8 +231,7 @@
       "description": "A browser-based Flappy Bird clone.",
       "language": "HTML",
       "tech": [
-        "HTML",
-        "JavaScript"
+        "HTML"
       ],
       "stars": 1,
       "forks": 0,
@@ -264,9 +240,31 @@
       "live_url": "https://jinosabu1999.github.io/Flappy-Bird-Game/",
       "created_at": "2024-10-04T15:15:27Z",
       "pushed_at": "2026-07-26T17:15:19Z",
-      "score": 22,
+      "score": 28,
       "screenshot": "project-shots/flappy-bird-game.jpg",
       "featured": false
+    },
+    {
+      "id": 1225245824,
+      "name": "Periodic-Table",
+      "slug": "periodic-table",
+      "display": "Periodic Table",
+      "emoji": "\ud83e\uddea",
+      "description": "Interactive periodic table for exploring the elements.",
+      "language": "HTML",
+      "tech": [
+        "HTML"
+      ],
+      "stars": 1,
+      "forks": 0,
+      "source_url": "https://github.com/jinosabu1999/Periodic-Table",
+      "live": true,
+      "live_url": "https://jinosabu1999.github.io/Periodic-Table/",
+      "created_at": "2026-04-30T05:03:11Z",
+      "pushed_at": "2026-10-16T05:04:34Z",
+      "score": 28,
+      "screenshot": "project-shots/periodic-table.jpg",
+      "featured": true
     },
     {
       "id": 831654546,
@@ -277,8 +275,7 @@
       "description": "Generate QR codes instantly, right in the browser.",
       "language": "HTML",
       "tech": [
-        "HTML",
-        "JavaScript"
+        "HTML"
       ],
       "stars": 1,
       "forks": 0,
@@ -287,7 +284,7 @@
       "live_url": "https://jinosabu1999.github.io/QR-Code-Generator/",
       "created_at": "2024-07-21T08:15:21Z",
       "pushed_at": "2026-07-17T04:24:00Z",
-      "score": 22,
+      "score": 28,
       "screenshot": "project-shots/qr-code-generator.jpg",
       "featured": true
     },
@@ -309,7 +306,7 @@
       "live_url": "https://jinosabu1999.github.io/Text-To-Speech/",
       "created_at": "2024-10-04T15:11:54Z",
       "pushed_at": "2026-07-17T03:34:01Z",
-      "score": 22,
+      "score": 28,
       "screenshot": "project-shots/text-to-speech.jpg",
       "featured": false
     },
@@ -331,7 +328,7 @@
       "live_url": "https://jinosabu1999.github.io/To-Do-List/",
       "created_at": "2024-07-21T08:18:46Z",
       "pushed_at": "2026-10-20T07:30:43Z",
-      "score": 22,
+      "score": 28,
       "screenshot": "project-shots/to-do-list.jpg",
       "featured": false
     },
@@ -375,7 +372,7 @@
       "live_url": null,
       "created_at": "2024-01-18T15:24:59Z",
       "pushed_at": "2026-05-19T14:43:15Z",
-      "score": 22,
+      "score": 28,
       "screenshot": "project-shots/digital-clock.jpg",
       "featured": false
     },
@@ -397,7 +394,7 @@
       "live_url": null,
       "created_at": "2024-07-21T08:13:16Z",
       "pushed_at": "2026-05-19T15:19:00Z",
-      "score": 22,
+      "score": 28,
       "screenshot": "project-shots/password-generator.jpg",
       "featured": false
     }
