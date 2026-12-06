@@ -57,37 +57,62 @@ I'm **Jino Sabu** — a **mechanical engineer turned frontend developer** from *
 
 ## 🚀 Featured Projects
 
-| Project | What it does | Links |
-| :--- | :--- | :---: |
-| 🎵 **Sonora** | Browser-based audio editor — cut, trim, and edit audio and music. | [Live](https://jinosabu1999.github.io/Sonora/) · [Code](https://github.com/jinosabu1999/Sonora) |
-| 🖼️ **Lumiere** | Image editor and resizer with a clean, focused interface. | [Live](https://jinosabu1999.github.io/Lumiere/) · [Code](https://github.com/jinosabu1999/Lumiere) |
-| 🐍 **Snake Game** | The classic snake game with smooth controls and scoring. | [Live](https://jinosabu1999.github.io/Snake-Game/) · [Code](https://github.com/jinosabu1999/Snake-Game) |
-| 🧪 **Periodic Table** | Interactive periodic table for exploring the elements. | [Live](https://jinosabu1999.github.io/Periodic-Table/) · [Code](https://github.com/jinosabu1999/Periodic-Table) |
-| 🔳 **QR Code Generator** | Generate QR codes instantly, right in the browser. | [Live](https://jinosabu1999.github.io/QR-Code-Generator/) · [Code](https://github.com/jinosabu1999/QR-Code-Generator) |
-| 🎙️ **Speech To Text** | Speech recognition app powered by the Web Speech API. | [Live](https://jinosabu1999.github.io/Speech-To-Text/) · [Code](https://github.com/jinosabu1999/Speech-To-Text) |
+<!--START_SECTION:projects-->
+<!-- Generated automatically from live GitHub repositories. Do not edit this block. -->
+<div align="center">
+
+**🌟 Project Spotlight · December 2026**
+
+<a href="https://jinosabu1999.github.io/Periodic-Table/">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="./assets/spotlight-dark.svg" />
+    <source media="(prefers-color-scheme: light)" srcset="./assets/spotlight-light.svg" />
+    <img src="./assets/spotlight-light.svg" alt="Periodic Table — project spotlight" width="96%" />
+  </picture>
+</a>
+
+**🧪 Periodic Table** — Interactive periodic table for exploring the elements.
+
+HTML · [Live demo](https://jinosabu1999.github.io/Periodic-Table/) · [Source code](https://github.com/jinosabu1999/Periodic-Table)
+
+</div>
+
+| Project | What it does | Tech | Links |
+| :--- | :--- | :--- | :---: |
+| 🎵 **Sonora** | Audio editor. Audio cutter. Music editor. | HTML | [Live](https://jinosabu1999.github.io/Sonora/) · [Code](https://github.com/jinosabu1999/Sonora) |
+| 🖼️ **Lumiere** | Image editor and image resizer app | HTML | [Live](https://jinosabu1999.github.io/Lumiere/) · [Code](https://github.com/jinosabu1999/Lumiere) |
+| 🐍 **Snake Game** | The classic snake game with smooth controls and scoring. | HTML | [Live](https://jinosabu1999.github.io/Snake-Game/) · [Code](https://github.com/jinosabu1999/Snake-Game) |
+| 🧪 **Periodic Table** | Interactive periodic table for exploring the elements. | HTML | [Live](https://jinosabu1999.github.io/Periodic-Table/) · [Code](https://github.com/jinosabu1999/Periodic-Table) |
+| 🔳 **QR Code Generator** | Generate QR codes instantly, right in the browser. | HTML | [Live](https://jinosabu1999.github.io/QR-Code-Generator/) · [Code](https://github.com/jinosabu1999/QR-Code-Generator) |
+| 🎙️ **Speech To Text** | This is a speech to text app | HTML | [Live](https://jinosabu1999.github.io/Speech-To-Text/) · [Code](https://github.com/jinosabu1999/Speech-To-Text) |
 
 <details>
-<summary><b>🧩 More projects — 8 more live apps</b></summary>
+<summary><b>🧩 More projects — 12 more builds</b></summary>
 <br/>
 
-| Project | What it does | Links |
-| :--- | :--- | :---: |
-| ✅ **To-Do List** | Add, complete, and manage daily tasks. | [Live](https://jinosabu1999.github.io/To-Do-List/) · [Code](https://github.com/jinosabu1999/To-Do-List) |
-| 🎱 **Carroms Pool** | A browser-based carrom board game. | [Live](https://jinosabu1999.github.io/Carroms-Pool/) · [Code](https://github.com/jinosabu1999/Carroms-Pool) |
-| 📅 **Calendar** | A clean, interactive calendar UI. | [Live](https://jinosabu1999.github.io/Calendar/) · [Code](https://github.com/jinosabu1999/Calendar) |
-| ❌ **Tic-Tac-Toe** | The classic two-player game. | [Live](https://jinosabu1999.github.io/Tic-Tac-Toe/) · [Code](https://github.com/jinosabu1999/Tic-Tac-Toe) |
-| 🐤 **Flappy Bird** | A browser-based Flappy Bird clone. | [Live](https://jinosabu1999.github.io/Flappy-Bird-Game/) · [Code](https://github.com/jinosabu1999/Flappy-Bird-Game) |
-| 🎨 **Color Palette Generator** | Generate and explore color palettes. | [Live](https://jinosabu1999.github.io/Color-Palette-Generator/) · [Code](https://github.com/jinosabu1999/Color-Palette-Generator) |
-| 🔊 **Text To Speech** | Convert written text into spoken audio. | [Live](https://jinosabu1999.github.io/Text-To-Speech/) · [Code](https://github.com/jinosabu1999/Text-To-Speech) |
-| 🧮 **Calculator** | A simple, responsive calculator. | [Live](https://jinosabu1999.github.io/Calculator/) · [Code](https://github.com/jinosabu1999/Calculator) |
+| Project | What it does | Tech | Links |
+| :--- | :--- | :--- | :---: |
+| 🎱 **Carroms Pool** | A browser-based carrom board game. | HTML | [Live](https://jinosabu1999.github.io/Carroms-Pool/) · [Code](https://github.com/jinosabu1999/Carroms-Pool) |
+| ❌ **Tic-Tac-Toe** | The classic two-player game. | HTML | [Live](https://jinosabu1999.github.io/Tic-Tac-Toe/) · [Code](https://github.com/jinosabu1999/Tic-Tac-Toe) |
+| 🙋 **About Me** | A personal landing page introducing Jino Sabu. | HTML | [Live](https://jinosabu1999.github.io/About-Me/) · [Code](https://github.com/jinosabu1999/About-Me) |
+| 📅 **Calendar** | A clean, interactive calendar UI. | HTML | [Live](https://jinosabu1999.github.io/Calendar/) · [Code](https://github.com/jinosabu1999/Calendar) |
+| 🧮 **Calculator** | A simple, responsive calculator. | HTML | [Live](https://jinosabu1999.github.io/Calculator/) · [Code](https://github.com/jinosabu1999/Calculator) |
+| 🎨 **Color Palette Generator** | Generate and explore color palettes. | HTML | [Live](https://jinosabu1999.github.io/Color-Palette-Generator/) · [Code](https://github.com/jinosabu1999/Color-Palette-Generator) |
+| 🐤 **Flappy Bird Game** | A browser-based Flappy Bird clone. | HTML | [Live](https://jinosabu1999.github.io/Flappy-Bird-Game/) · [Code](https://github.com/jinosabu1999/Flappy-Bird-Game) |
+| 🔊 **Text To Speech** | Convert written text into spoken audio. | HTML | [Live](https://jinosabu1999.github.io/Text-To-Speech/) · [Code](https://github.com/jinosabu1999/Text-To-Speech) |
+| ✅ **To-Do List** | Add, complete, and manage daily tasks. | HTML | [Live](https://jinosabu1999.github.io/To-Do-List/) · [Code](https://github.com/jinosabu1999/To-Do-List) |
+| ⏳ **Countdown Timer** | Countdown Timer is a web application built using HTML, CSS, and JavaScript. This timer allows users to… | HTML | [Code](https://github.com/jinosabu1999/Countdown-Timer) |
+| ⏰ **Digital Clock** | A live digital clock with a clean, responsive display. | HTML | [Code](https://github.com/jinosabu1999/Digital-Clock) |
+| 🔐 **Password Generator** | Generate strong, random passwords in the browser. | HTML | [Code](https://github.com/jinosabu1999/Password-Generator) |
 
 </details>
+<!--END_SECTION:projects-->
 
 ---
 
 ## 📊 GitHub Analytics
 
-<!-- These cards are generated by scripts/generate_cards.py and refreshed daily by GitHub Actions. -->
+<!-- Cards and project sections are generated from live GitHub data and refreshed automatically. -->
 
 <div align="center">
   <picture>
@@ -99,6 +124,14 @@ I'm **Jino Sabu** — a **mechanical engineer turned frontend developer** from *
     <source media="(prefers-color-scheme: dark)" srcset="./assets/toolbox-dark.svg" />
     <source media="(prefers-color-scheme: light)" srcset="./assets/toolbox-light.svg" />
     <img src="./assets/toolbox-dark.svg" alt="Jino's toolbox" height="180" />
+  </picture>
+</div>
+
+<div align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="./assets/achievements-dark.svg" />
+    <source media="(prefers-color-scheme: light)" srcset="./assets/achievements-light.svg" />
+    <img src="./assets/achievements-dark.svg" alt="GitHub achievements and milestones" width="92%" />
   </picture>
 </div>
 
