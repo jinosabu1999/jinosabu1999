@@ -10,6 +10,9 @@ on:
       - "Readme.md"
       - ".lycheeignore"
       - ".github/workflows/link-check.yml"
+  workflow_run:
+    workflows: ["Update profile cards", "Update recent activity"]
+    types: [completed]
 
 permissions:
   contents: read

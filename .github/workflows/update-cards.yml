@@ -29,19 +29,45 @@ jobs:
         with:
           python-version: "3.12"
 
-      - name: Generate cards
+      - name: Cache Chromium
+        uses: actions/cache@v4
+        with:
+          path: ~/.cache/ms-playwright
+          key: playwright-chromium-${{ runner.os }}-v1
+
+      - name: Install screenshot browser
+        id: browser
+        continue-on-error: true
+        run: |
+          python -m pip install --quiet playwright
+          python -m playwright install --with-deps chromium
+
+      - name: Refresh project screenshots
+        if: steps.browser.outcome == 'success'
+        continue-on-error: true
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: python scripts/capture_screenshots.py
+
+      - name: Generate cards and dynamic README sections
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: python scripts/generate_cards.py
 
-      - name: Commit refreshed cards
+      - name: Test self-healing project automation
+        run: python scripts/test_profile_automation.py
+
+      - name: Validate profile before publishing
+        run: python scripts/validate_profile.py
+
+      - name: Commit refreshed profile
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add assets
+          git add assets Readme.md
           if git diff --cached --quiet; then
-            echo "Cards are already up to date."
+            echo "Profile is already up to date."
             exit 0
           fi
-          git commit -m "chore: refresh profile cards [skip ci]"
-          git push
+          git commit -m "chore: refresh profile cards and projects [skip ci]"
+          git push || { git pull --rebase origin main && git push; }

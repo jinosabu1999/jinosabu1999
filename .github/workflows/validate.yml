@@ -1,0 +1,34 @@
+name: Profile safety checks
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  schedule:
+    - cron: "0 1 * * 1" # every Monday at 01:00 UTC
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Compile automation scripts
+        run: python -m py_compile scripts/*.py
+
+      - name: Run self-healing regression tests
+        run: python scripts/test_profile_automation.py
+
+      - name: Validate README, assets, and generated project data
+        run: python scripts/validate_profile.py

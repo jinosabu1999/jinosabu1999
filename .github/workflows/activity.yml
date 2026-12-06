@@ -33,6 +33,9 @@ jobs:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: python scripts/update_activity.py
 
+      - name: Validate profile before publishing
+        run: python scripts/validate_profile.py
+
       - name: Commit changes
         run: |
           git config user.name "github-actions[bot]"
