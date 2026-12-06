@@ -131,11 +131,11 @@ I'm **Jino Sabu** — a **mechanical engineer turned frontend developer** from *
 ## ⚡ Recent Activity
 
 <!--START_SECTION:activity-->
-- 🔀 Merged PR [#3](None) in [jinosabu1999/Notes-App](https://github.com/jinosabu1999/Notes-App) · 1d ago
-- 🔀 Merged PR [#2](None) in [jinosabu1999/Notes-App](https://github.com/jinosabu1999/Notes-App) · 1d ago
-- 🔀 Merged PR [#1](None) in [jinosabu1999/Notes-App](https://github.com/jinosabu1999/Notes-App) · 1d ago
-- 🚀 Pushed updates to [jinosabu1999/Notes-App](https://github.com/jinosabu1999/Notes-App) (`897651f7-notes-app`) · 1d ago
-- 📦 Created branch `arena/897651f7-notes-app` in [jinosabu1999/Notes-App](https://github.com/jinosabu1999/Notes-App) · 1d ago
+- 🚀 Pushed updates to [jinosabu1999/About-Me](https://github.com/jinosabu1999/About-Me) (`main`) · 1d ago
+- 🚀 Pushed updates to [jinosabu1999/jinosabu1999](https://github.com/jinosabu1999/jinosabu1999) (`main`) · 3d ago
+- 🚀 Pushed updates to [jinosabu1999/Sonora](https://github.com/jinosabu1999/Sonora) (`main`) · 5d ago
+- 🚀 Pushed updates to [jinosabu1999/Lumiere](https://github.com/jinosabu1999/Lumiere) (`main`) · Nov 28, 2026
+- ⭐ Starred [jinosabu1999/Sonora](https://github.com/jinosabu1999/Sonora) · Nov 16, 2026
 <!--END_SECTION:activity-->
 
 ---
