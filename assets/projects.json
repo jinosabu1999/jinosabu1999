@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-07T05:18:04+00:00",
+  "generated": "2026-12-08T09:05:34+00:00",
   "spotlight": "color-palette-generator",
   "projects": [
     {
@@ -86,7 +86,7 @@
       "live": true,
       "live_url": "https://jinosabu1999.github.io/About-Me/",
       "created_at": "2025-10-26T03:43:46Z",
-      "pushed_at": "2026-12-06T20:28:34Z",
+      "pushed_at": "2026-12-08T01:57:38Z",
       "score": 30,
       "screenshot": "project-shots/about-me.jpg",
       "featured": false
@@ -211,7 +211,8 @@
       "language": "HTML",
       "tech": [
         "HTML",
-        "JavaScript"
+        "JavaScript",
+        "Python"
       ],
       "stars": 1,
       "forks": 0,
@@ -219,7 +220,7 @@
       "live": true,
       "live_url": "https://jinosabu1999.github.io/ParkPath/",
       "created_at": "2026-12-06T12:48:15Z",
-      "pushed_at": "2026-12-07T05:02:44Z",
+      "pushed_at": "2026-12-07T15:37:46Z",
       "score": 24,
       "screenshot": "project-shots/parkpath.jpg",
       "featured": false
