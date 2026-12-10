@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-09T08:40:13+00:00",
+  "generated": "2026-12-10T12:08:52+00:00",
   "spotlight": "color-palette-generator",
   "projects": [
     {
@@ -86,7 +86,7 @@
       "live": true,
       "live_url": "https://jinosabu1999.github.io/About-Me/",
       "created_at": "2025-10-26T03:43:46Z",
-      "pushed_at": "2026-12-08T18:19:46Z",
+      "pushed_at": "2026-12-10T02:58:28Z",
       "score": 30,
       "screenshot": "project-shots/about-me.jpg",
       "featured": false
@@ -130,7 +130,7 @@
       "live": true,
       "live_url": "https://jinosabu1999.github.io/Lumiere/",
       "created_at": "2026-09-27T17:21:56Z",
-      "pushed_at": "2026-11-28T16:45:10Z",
+      "pushed_at": "2026-12-10T09:34:33Z",
       "score": 30,
       "screenshot": "project-shots/lumiere.jpg",
       "featured": true
