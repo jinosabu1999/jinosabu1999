@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-10T12:08:52+00:00",
+  "generated": "2026-12-11T12:53:34+00:00",
   "spotlight": "color-palette-generator",
   "projects": [
     {
@@ -86,7 +86,7 @@
       "live": true,
       "live_url": "https://jinosabu1999.github.io/About-Me/",
       "created_at": "2025-10-26T03:43:46Z",
-      "pushed_at": "2026-12-10T02:58:28Z",
+      "pushed_at": "2026-12-10T22:37:22Z",
       "score": 30,
       "screenshot": "project-shots/about-me.jpg",
       "featured": false
@@ -152,7 +152,7 @@
       "live": true,
       "live_url": "https://jinosabu1999.github.io/Sonora/",
       "created_at": "2026-09-30T15:54:53Z",
-      "pushed_at": "2026-11-30T10:49:14Z",
+      "pushed_at": "2026-12-11T12:01:48Z",
       "score": 30,
       "screenshot": "project-shots/sonora.jpg",
       "featured": true
@@ -220,7 +220,7 @@
       "live": true,
       "live_url": "https://jinosabu1999.github.io/ParkPath/",
       "created_at": "2026-12-06T12:48:15Z",
-      "pushed_at": "2026-12-07T15:37:46Z",
+      "pushed_at": "2026-12-11T10:23:10Z",
       "score": 24,
       "screenshot": "project-shots/parkpath.jpg",
       "featured": false
