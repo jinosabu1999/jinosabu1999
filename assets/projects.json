@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-11T12:53:34+00:00",
+  "generated": "2026-12-12T13:01:05+00:00",
   "spotlight": "color-palette-generator",
   "projects": [
     {
@@ -86,7 +86,7 @@
       "live": true,
       "live_url": "https://jinosabu1999.github.io/About-Me/",
       "created_at": "2025-10-26T03:43:46Z",
-      "pushed_at": "2026-12-10T22:37:22Z",
+      "pushed_at": "2026-12-12T09:30:59Z",
       "score": 30,
       "screenshot": "project-shots/about-me.jpg",
       "featured": false
@@ -130,7 +130,7 @@
       "live": true,
       "live_url": "https://jinosabu1999.github.io/Lumiere/",
       "created_at": "2026-09-27T17:21:56Z",
-      "pushed_at": "2026-12-10T09:34:33Z",
+      "pushed_at": "2026-12-12T06:48:40Z",
       "score": 30,
       "screenshot": "project-shots/lumiere.jpg",
       "featured": true
@@ -152,7 +152,7 @@
       "live": true,
       "live_url": "https://jinosabu1999.github.io/Sonora/",
       "created_at": "2026-09-30T15:54:53Z",
-      "pushed_at": "2026-12-11T12:01:48Z",
+      "pushed_at": "2026-12-12T05:54:39Z",
       "score": 30,
       "screenshot": "project-shots/sonora.jpg",
       "featured": true
