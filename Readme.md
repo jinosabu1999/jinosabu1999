@@ -166,9 +166,9 @@ HTML · [Live demo](https://jinosabu1999.github.io/Color-Palette-Generator/) · 
 
 <!--START_SECTION:activity-->
 - 🚀 Pushed updates to [jinosabu1999/Sonora](https://github.com/jinosabu1999/Sonora) (`main`) · 1d ago
-- 🚀 Pushed updates to [jinosabu1999/ParkPath](https://github.com/jinosabu1999/ParkPath) (`main`) · 1d ago
-- ⭐ Starred [jinosabu1999/ParkPath](https://github.com/jinosabu1999/ParkPath) · 6d ago
-- 🚀 Pushed updates to [jinosabu1999/jinosabu1999](https://github.com/jinosabu1999/jinosabu1999) (`main`) · 6d ago
+- 🚀 Pushed updates to [jinosabu1999/ParkPath](https://github.com/jinosabu1999/ParkPath) (`main`) · 2d ago
+- ⭐ Starred [jinosabu1999/ParkPath](https://github.com/jinosabu1999/ParkPath) · Dec 06, 2026
+- 🚀 Pushed updates to [jinosabu1999/jinosabu1999](https://github.com/jinosabu1999/jinosabu1999) (`main`) · Dec 06, 2026
 - 🚀 Pushed updates to [jinosabu1999/About-Me](https://github.com/jinosabu1999/About-Me) (`main`) · Dec 04, 2026
 <!--END_SECTION:activity-->
 
