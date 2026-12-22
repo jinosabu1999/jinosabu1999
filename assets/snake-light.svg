@@ -297,6 +297,7 @@
   <rect x="779" y="124" width="11" height="11" rx="2.5" fill="#ebedf0" data-date="2026-12-19" data-level="0"/>
   <rect x="794" y="34" width="11" height="11" rx="2.5" fill="#ebedf0" data-date="2026-12-20" data-level="0"/>
   <rect x="794" y="49" width="11" height="11" rx="2.5" fill="#ebedf0" data-date="2026-12-21" data-level="0"/>
+  <rect x="794" y="64" width="11" height="11" rx="2.5" fill="#ebedf0" data-date="2026-12-22" data-level="0"/>
   <rect x="14" y="124" width="11" height="11" rx="2.5" fill="#9be9a8"><animate attributeName="opacity" values="1;1;0;0;1" keyTimes="0;0.0200;0.0230;0.96;1" dur="68.33s" repeatCount="indefinite"/></rect>
   <rect x="29" y="34" width="11" height="11" rx="2.5" fill="#9be9a8"><animate attributeName="opacity" values="1;1;0;0;1" keyTimes="0;0.0414;0.0444;0.96;1" dur="68.33s" repeatCount="indefinite"/></rect>
   <rect x="29" y="94" width="11" height="11" rx="2.5" fill="#9be9a8"><animate attributeName="opacity" values="1;1;0;0;1" keyTimes="0;0.0554;0.0584;0.96;1" dur="68.33s" repeatCount="indefinite"/></rect>
