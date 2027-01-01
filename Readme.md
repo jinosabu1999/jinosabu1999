@@ -61,19 +61,19 @@ I'm **Jino Sabu** — a **mechanical engineer turned frontend developer** from *
 <!-- Generated automatically from live GitHub repositories. Do not edit this block. -->
 <div align="center">
 
-**🌟 Project Spotlight · December 2026**
+**🌟 Project Spotlight · January 2027**
 
-<a href="https://jinosabu1999.github.io/Color-Palette-Generator/">
+<a href="https://jinosabu1999.github.io/Text-To-Speech/">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="./assets/spotlight-dark.svg" />
     <source media="(prefers-color-scheme: light)" srcset="./assets/spotlight-light.svg" />
-    <img src="./assets/spotlight-light.svg" alt="Color Palette Generator — project spotlight" width="96%" />
+    <img src="./assets/spotlight-light.svg" alt="Text To Speech — project spotlight" width="96%" />
   </picture>
 </a>
 
-**🎨 Color Palette Generator** — Generate and explore color palettes.
+**🔊 Text To Speech** — Convert written text into spoken audio.
 
-HTML · [Live demo](https://jinosabu1999.github.io/Color-Palette-Generator/) · [Source code](https://github.com/jinosabu1999/Color-Palette-Generator)
+HTML · [Live demo](https://jinosabu1999.github.io/Text-To-Speech/) · [Source code](https://github.com/jinosabu1999/Text-To-Speech)
 
 </div>
 
