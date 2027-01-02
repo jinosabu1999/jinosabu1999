@@ -1,5 +1,5 @@
 {
-  "generated": "2027-01-01T04:43:35+00:00",
+  "generated": "2027-01-02T04:08:53+00:00",
   "spotlight": "text-to-speech",
   "projects": [
     {
@@ -86,7 +86,7 @@
       "live": true,
       "live_url": "https://jinosabu1999.github.io/About-Me/",
       "created_at": "2025-10-26T03:43:46Z",
-      "pushed_at": "2026-12-31T23:34:14Z",
+      "pushed_at": "2027-01-01T19:49:57Z",
       "score": 30,
       "screenshot": "project-shots/about-me.jpg",
       "featured": false
@@ -152,7 +152,7 @@
       "live": true,
       "live_url": "https://jinosabu1999.github.io/Sonora/",
       "created_at": "2026-09-30T15:54:53Z",
-      "pushed_at": "2026-12-28T15:03:05Z",
+      "pushed_at": "2027-01-01T15:49:10Z",
       "score": 30,
       "screenshot": "project-shots/sonora.jpg",
       "featured": true
